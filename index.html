@@ -1,378 +1,297 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shalom Adelokun | AI Automation Freelancer</title>
-  <meta name="description" content="Shalom Adelokun builds automations and AI systems in n8n, Make.com and Zapier. Based in Nigeria, working worldwide.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Shalom Adelokun | AI Automation Builder</title>
+<meta name="description" content="Shalom Adelokun builds AI automations and agents in n8n, Make.com and Zapier. Based in Nigeria, working with clients worldwide.">
+<meta property="og:title" content="Shalom Adelokun | AI Automation Builder">
+<meta property="og:description" content="Every email in this inbox is a real problem I solved with automation.">
+<meta property="og:image" content="https://shalom-sos.github.io/images/agency-outreach-thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday and friendly: a portfolio a business owner can use without thinking
+   IDEA the portfolio is an email inbox: every email is a real problem, every reply is what Shalom built
+   PICTURE the inbox itself, list and open email side by side, screenshots as attachments that open full screen
+   COLOUR white ground, near-black ink, one bold coral for "Hire me", a bright colour per label
+   TYPE Plus Jakarta Sans throughout, heavy for subjects
+   LAYOUT laptop: top bar, labels column, email list, open email; phone: top bar, label chips, list, email opens full screen */
+:root{color-scheme:light dark;--bg:light-dark(#fbfcfd,#111619);--side:light-dark(#f1f5f7,#172025);--ink:light-dark(#1d2830,#e6edf0);--mute:light-dark(#62717b,#9aaab3);--line:light-dark(#e3e9ed,#24303a);--hover:light-dark(#eaf0f3,#1c272d);--sel:light-dark(#e1edf1,#1e3239);--coral:light-dark(#2f6f80,#6fb3c2);--btnink:light-dark(#ffffff,#0e1b20);--paper:light-dark(#f7f9fa,#141b1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit}
+a{color:inherit}
+.app{height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr)}
+.top{display:flex;align-items:center;gap:14px;padding:12px max(2vw,16px,env(safe-area-inset-right,0px)) 12px max(2vw,16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;white-space:nowrap;width:224px;flex:none}
+.mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#2f6f80,#6aa9b4);display:grid;place-items:center;color:#fff}
+.search{flex:1;max-width:680px;display:flex;align-items:center;gap:10px;background:var(--side);border-radius:999px;padding:0 16px;height:46px}
+.search input{flex:1;border:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);outline:none;height:100%}
+.me{margin-left:auto;display:flex;align-items:center;gap:10px}
+.me img{width:38px;height:38px;border-radius:50%;object-fit:cover;background:var(--side)}
+.hire{display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--coral);color:var(--btnink);border:0;border-radius:14px;padding:12px 20px;font-weight:600;font-size:15px;cursor:pointer;white-space:nowrap}
+.hire:hover{filter:brightness(1.05)}
+.chiprow{display:none}
+.main{display:grid;grid-template-columns:240px minmax(320px,400px) minmax(0,1fr);min-height:0}
+.side{padding:22px 14px;overflow-y:auto;border-right:1px solid var(--line)}
+.side .hire{margin:0 0 16px 4px}
+.lab{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:10px 14px;border-radius:0 999px 999px 0;cursor:pointer;font-size:15px;text-align:left}
+.lab:hover{background:var(--hover)}
+.lab[aria-pressed=true]{background:var(--sel);font-weight:600}
+.lab{white-space:nowrap}
+.who{overflow-wrap:anywhere}
+.lab .d{width:10px;height:10px;border-radius:50%;flex:none}
+.lab .n{margin-left:auto;font-size:13px;color:var(--mute)}
+.side h4{margin:18px 14px 6px;font-size:13px;font-weight:600;color:var(--mute)}
+.who{margin:26px 6px 0;padding:16px;border-radius:14px;background:var(--side);font-size:14px}
+.who b{display:block;font-size:15px}
+.who span{color:var(--mute)}
+.list{overflow-y:auto;border-right:1px solid var(--line)}
+.lhead{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--line);font-weight:700;position:sticky;top:0;background:var(--bg);z-index:1}
+.lhead span{font-weight:500;font-size:14px;color:var(--mute)}
+.row{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:var(--bg);padding:18px 22px;cursor:pointer}
+.row:hover{background:var(--hover)}
+.row[aria-current=true]{background:var(--sel)}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;flex:none}
+.row .f{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute)}
+.row.unread .f{color:var(--ink)}
+.row .f em{font-style:normal;font-size:12px;color:var(--mute);white-space:nowrap;display:flex;align-items:center;gap:4px}
+.row .s{font-size:16px;margin-top:2px;line-height:1.4}
+.row .p{font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row.unread .f b,.row.unread .s{font-weight:700}
+.row:not(.unread) .f b{font-weight:500}
+.bl{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--coral);margin:6px 0 0}
+.div{padding:14px 22px;background:var(--side);border-bottom:1px solid var(--line);font-weight:700;font-size:14px;position:sticky;top:52px;z-index:1}
+.div span{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.bx{background:var(--side);border-radius:14px;padding:18px 20px}
+.bx b{display:block;font-size:16px;font-weight:600;margin-bottom:6px}
+.bx p{margin:0 0 6px;color:var(--mute);font-size:15px}
+.chk{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:6px;font-size:15px}
+.chk li{display:flex;gap:8px}
+.chk li::before{content:'';flex:none;width:16px;height:16px;margin-top:5px;border-radius:50%;background:#4f9a74 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12 4 4 8-8' fill='none' stroke='white' stroke-width='3.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tools span{padding:6px 12px;border-radius:999px;background:var(--side);border:1px solid var(--line);font-size:14px;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.read{overflow-y:auto;background:var(--paper)}
+.rbar{display:flex;align-items:center;gap:6px;padding:10px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:1}
+.ib{width:40px;height:40px;border-radius:50%;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.ib:hover{background:var(--hover)}
+.ib svg{width:20px;height:20px}
+.back{display:none}
+.bk{align-items:center;gap:4px;border:0;background:var(--side);border-radius:999px;padding:8px 14px 8px 8px;font-weight:700;cursor:pointer}
+.mail{max-width:780px;margin:0 auto;padding:36px clamp(20px,4vw,56px) 80px}
+.mail h1{font-size:clamp(24px,2.3vw,30px);line-height:1.2;letter-spacing:-.015em;margin:0 0 14px;font-weight:700}
+.msg{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px 26px;margin-top:20px}
+.mh{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.mh>img,.mh>.av{flex:none}
+.mh b{display:block}
+.mh span{font-size:13px;color:var(--mute)}
+.msg p{margin:0 0 14px}
+.note{font-size:13px;color:var(--mute);font-style:italic}
+.res{display:flex;gap:10px;align-items:flex-start;background:light-dark(#e9f3ef,#16302a);color:light-dark(#2d6a55,#9fd8c2);padding:14px 16px;border-radius:12px;font-weight:600;margin:16px 0}
+.att{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:16px}
+.thumb{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--side);padding:0;cursor:zoom-in;text-align:left}
+.thumb img{display:block;width:100%;height:150px;object-fit:cover;object-position:top}
+.thumb span{display:flex;align-items:center;gap:6px;padding:8px 10px;font-size:13px;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.ghost{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer}
+.ghost:hover{border-color:var(--ink)}
+.ctas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.ctas a{display:block;padding:16px 18px;border-radius:14px;background:var(--side);text-decoration:none;font-weight:600}
+.ctas a span{display:block;font-weight:500;font-size:14px;color:var(--mute)}
+.lb{position:fixed;inset:0;background:rgba(10,10,14,.92);display:grid;grid-template-rows:auto minmax(0,1fr) auto;z-index:20;padding:max(12px,env(safe-area-inset-top,0px)) 12px max(12px,env(safe-area-inset-bottom,0px))}
+.lb .bar{display:flex;align-items:center;justify-content:space-between;color:#fff;font-weight:600;padding:4px 6px 10px}
+.lb .ib{color:#fff}.lb .ib:hover{background:rgba(255,255,255,.12)}
+.lb .pic{overflow:auto;display:grid;place-items:center}
+.lb img{max-width:100%;max-height:100%;border-radius:8px;cursor:zoom-in}
+.lb.zoom .pic{place-items:start center}.lb.zoom img{max-width:none;max-height:none;cursor:zoom-out}
+.lb .nav{display:flex;justify-content:center;gap:12px;color:#fff;font-size:14px;align-items:center}
+.comp{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));width:min(460px,calc(100vw - 32px));background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px -20px rgba(0,0,0,.45);z-index:15;overflow:hidden}
+.comp .ch{display:flex;justify-content:space-between;align-items:center;background:var(--coral);color:var(--btnink);padding:10px 10px 10px 18px;font-weight:700}
+.comp .ch .ib{color:var(--btnink)}
+.comp label{display:flex;gap:10px;border-bottom:1px solid var(--line);padding:10px 18px;font-size:15px;color:var(--mute)}
+.comp label input{flex:1;border:0;background:none;font:inherit;color:var(--ink);outline:none;font-size:16px}
+.cpb{padding:16px 18px 18px;display:grid;gap:10px}
+.opt{display:block;padding:12px 14px;border-radius:12px;background:var(--side);text-decoration:none;font-weight:700}
+.opt span{display:block;font-weight:500;font-size:14px;color:var(--mute)}
+.comp textarea{width:100%;border:0;resize:none;height:150px;padding:14px 18px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);outline:none}
+.comp .cf{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 18px;border-top:1px solid var(--line);font-size:14px}
+.comp .cf .hire{padding:11px 20px}
+.fab{display:none}
+@media(max-width:1100px){.main{grid-template-columns:210px minmax(280px,360px) minmax(0,1fr)}.brand{width:auto}}
+@media(min-width:861px){.wide .main{grid-template-columns:248px 0 minmax(0,1fr)}.wide .list{display:none}}
+@media(max-width:860px){
+ .brand span{display:none}.brand{width:auto}.me img{display:none}
+ .main{grid-template-columns:minmax(0,1fr)}.side{display:none}
+ .chiprow{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid var(--line);scrollbar-width:none}
+ .chiprow .lab{flex:none;border-radius:999px;border:1.5px solid var(--line);width:auto;white-space:nowrap;padding:7px 14px}
+ .read{position:fixed;inset:0;z-index:10;transform:translateX(100%);transition:transform .3s}
+ .reading .read{transform:none}
+ .back{display:flex}.expand{display:none}
+ .fab{display:inline-flex;position:fixed;right:16px;bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:5}
+ .top .hire{display:none}
+}
+@media(prefers-reduced-motion:reduce){.read{transition:none}}
+</style>
 </head>
 <body>
-
-  <!-- Header / Navigation -->
-  <header class="site-header">
-    <div class="container nav">
-      <a href="#top" class="logo">Shalom<span>Adelokun</span></a>
-
-      <!-- CSS-only mobile menu toggle -->
-      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle menu">
-      <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true"><span></span></label>
-
-      <nav class="nav-links">
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact" class="btn btn-small">Hire me</a>
-      </nav>
-    </div>
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand"><div class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></div><span>Shalom's Inbox</span></div>
+    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search my builds, try “leads” or “email”" aria-label="Search projects"></label>
+    <div class="me"><button class="hire" type="button" data-compose>Hire me</button><img src="images/profile.jpg" alt="Shalom Adelokun"></div>
   </header>
-
-  <main id="top">
-
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container hero-inner">
-        <p class="eyebrow">AI Automation Freelancer</p>
-        <p class="hero-name">Hi, I'm Shalom Adelokun</p>
-        <h1>I build systems that run your business <span class="highlight">while you don't</span>.</h1>
-        <p class="lead">Workflows and AI agents in n8n, Make.com and Zapier that take repetitive work off your plate, with a human in the loop for anything that matters.</p>
-        <div class="hero-actions">
-          <a href="https://upwork.com/freelancers/~01567b0d906751e982" class="btn" target="_blank" rel="noopener">Hire me on Upwork</a>
-          <a href="#projects" class="btn btn-outline">See my work</a>
-        </div>
-      </div>
+  <nav class="chiprow" id="chips" aria-label="Labels"></nav>
+  <div class="main">
+    <aside class="side">
+      <button class="hire" type="button" data-compose><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Hire me</button>
+      <div id="labels"></div>
+      <div class="who"><b>Shalom Adelokun</b><span>AI automation builder. Nigeria, working worldwide.</span><br>shalom.adelokun@gmail.com</div>
+    </aside>
+    <section class="list" aria-label="Emails">
+      <div class="lhead" id="lhead"></div>
+      <div id="rows"></div>
     </section>
-
-    <!-- About -->
-    <section id="about" class="section">
-      <div class="container about">
-        <div class="about-photo">
-          <img src="images/profile.jpg" alt="Portrait of Shalom Adelokun">
-        </div>
-        <div class="about-text">
-          <h2>About me</h2>
-          <p>I'm <strong>Shalom Adelokun</strong>, an automation builder based in Nigeria, working with clients worldwide. I design workflows that are simple to understand, safe to run, and honest about what the AI is allowed to do, which is why my systems keep a human in the loop for anything that matters.</p>
-          <p>I volunteered as an AI Coach at Savants AI School, helping beginners learn to build with AI, and I run Hatlove Truffles n Decor, a small business of my own, so I know first-hand how much time the right automation can give back.</p>
-          <ul class="chips" aria-label="Tools I use">
-            <li>n8n</li><li>Make.com</li><li>Zapier</li><li>Airtable</li><li>HubSpot</li><li>GoHighLevel</li><li>Gmail</li><li>Google Sheets</li><li>Google Gemini</li><li>Claude Code</li><li>Lovable</li>
-          </ul>
-        </div>
+    <section class="read" id="read" aria-label="Open email">
+      <div class="rbar">
+        <button class="back bk" id="back" type="button" aria-label="Back to inbox"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg>Inbox</button>
+        <button class="ib expand" id="expand" type="button" aria-label="Expand email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/></svg></button>
+        <span style="margin-left:auto;font-size:14px;color:var(--mute)" id="pos"></span>
+        <button class="ib" id="prev" type="button" aria-label="Newer email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="ib" id="next" type="button" aria-label="Older email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
+      <article class="mail" id="mail"></article>
     </section>
+  </div>
+  <button class="hire fab" type="button" data-compose><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Hire me</button>
+</div>
 
-    <!-- Services -->
-    <section id="services" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <h2>Services</h2>
-          <p>I pick the right platform for your budget, scale and team.</p>
-        </div>
-        <div class="grid grid-3">
-          <article class="card service">
-            <div class="service-icon n8n">n8n</div>
-            <h3>n8n automations</h3>
-            <p>Multi-step workflows and AI agents that read, score, draft and search, connected to your apps step by step.</p>
-            <ul class="checklist">
-              <li>AI agents with human approval</li>
-              <li>Lead generation &amp; scoring</li>
-              <li>Feedback &amp; data analysis</li>
-            </ul>
-          </article>
-          <article class="card service">
-            <div class="service-icon make">Make</div>
-            <h3>Make.com scenarios</h3>
-            <p>Visual scenarios that put AI to work inside email and the other tools your team already uses.</p>
-            <ul class="checklist">
-              <li>AI email responders</li>
-              <li>Data syncing between apps</li>
-              <li>Tightly controlled AI prompts</li>
-            </ul>
-          </article>
-          <article class="card service">
-            <div class="service-icon zapier">Zap</div>
-            <h3>Zapier automations</h3>
-            <p>Quick, no-code automations that connect everyday business apps and get wins live fast.</p>
-            <ul class="checklist">
-              <li>Forms to Google Sheets</li>
-              <li>Paths &amp; conditional routing</li>
-              <li>Confirmation &amp; reminder emails</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
+<div class="lb" id="lb" hidden>
+  <div class="bar"><span id="lbcap"></span><button class="ib" id="lbx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="pic"><img id="lbimg" alt=""></div>
+  <div class="nav"><button class="ib" id="lbp" type="button" aria-label="Previous picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><span id="lbn"></span><button class="ib" id="lbnx" type="button" aria-label="Next picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></button><span>Tap the picture to zoom</span></div>
+</div>
 
-    <!-- Projects -->
-    <section id="projects" class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>Featured projects</h2>
-          <p>Real systems I've built. Click any screenshot to see it full size.</p>
-        </div>
+<div class="comp" id="comp" hidden role="dialog" aria-label="Work with me">
+  <div class="ch">Let's work together<button class="ib" type="button" id="compx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="cpb">
+    <p id="cabout" class="note" style="margin:0 0 10px"></p>
+    <a class="hire" href="https://upwork.com/freelancers/~01567b0d906751e982" style="width:100%;justify-content:center">Hire me on Upwork</a>
+    <a class="opt" href="https://www.linkedin.com/in/shalom-adelokun-b52a323aa">Connect on LinkedIn<span>See my posts and message me</span></a>
+    <a class="opt" id="cmail" href="mailto:shalom.adelokun@gmail.com">Email me<span>shalom.adelokun@gmail.com</span></a>
+    <a class="opt" href="cv/Shalom_Adelokun_CV.pdf">Download my CV<span>PDF, one page summary of my work</span></a>
+    <p class="note" style="margin:10px 0 0">Available for freelance projects and part-time contracts. Based in Nigeria, working with clients worldwide.</p>
+  </div>
+</div>
 
-        <div class="filters" id="project-filters" role="group" aria-label="Filter projects by category">
-          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All <span class="count">(11)</span></button>
-          <button type="button" class="filter-btn" data-filter="n8n" aria-pressed="false">n8n workflows <span class="count">(7)</span></button>
-          <button type="button" class="filter-btn" data-filter="zapier" aria-pressed="false">Zapier workflows <span class="count">(1)</span></button>
-          <button type="button" class="filter-btn" data-filter="make" aria-pressed="false">Make workflows <span class="count">(1)</span></button>
-          <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">AI-built websites &amp; apps <span class="count">(2)</span></button>
-        </div>
-
-        <div class="grid grid-3" id="project-grid">
-          <article class="card project" data-category="n8n">
-            <a class="project-shot shot-site" href="images/linkedin-writer-setup.jpg" target="_blank" rel="noopener">
-              <img src="images/linkedin-writer-setup.jpg" alt="Setup screen of the Shalom LinkedIn Writer agent in n8n, showing its Gemini model and written instructions" loading="lazy">
-            </a>
-            <div class="project-body">
-              <span class="tag">n8n Agent · Gemini · Tavily · Telegram · Google Drive · LinkedIn</span>
-              <h3>LinkedIn &amp; X Writer Agent</h3>
-              <p>An agent that writes my LinkedIn and X posts three times a week. It drafts two LinkedIn versions and an X post in my own voice, from recent AI news, my real builds or common client problems, picks a matching screenshot from Google Drive and sends it all to me on Telegram.</p>
-              <a class="more-link" href="images/linkedin-writer-telegram.jpg" target="_blank" rel="noopener">See a real draft it sent me on Telegram →</a>
-              <a class="more-link" href="images/linkedin-post-workflow.jpg" target="_blank" rel="noopener">See the workflow that publishes the approved post →</a>
-              <a class="more-link" href="images/linkedin-post-images-workflow.jpg" target="_blank" rel="noopener">See how it finds a matching picture in Google Drive →</a>
-              <p class="result">Nothing is published until I choose a version and approve it in Telegram</p>
-            </div>
-          </article>
-          <article class="card project" data-category="n8n">
-            <a class="project-shot shot-contain" href="images/agency-outreach-workflow.jpg" target="_blank" rel="noopener">
-              <img src="images/agency-outreach-thumb.jpg" alt="n8n Lead Generation (Agency Outreach) workflow in five groups: find agencies on the web, qualify and find email, check HubSpot for duplicates, write and save drafts, alert on Telegram" loading="lazy">
-            </a>
-            <div class="project-body">
-              <span class="tag">n8n · Brave Search · Gemini · HubSpot · Gmail · Telegram</span>
-              <h3>AI Agency Outreach Pipeline</h3>
-              <p>Runs twice a day to find agencies that match my ideal client. Gemini scores each one, the workflow finds a real email on their website and checks HubSpot so no one is contacted twice. It then saves the lead in HubSpot, writes a short personal email with my CV link into Gmail drafts and tells me on Telegram. I can also add leads I find on Apollo through a form.</p>
-              <a class="more-link" href="images/lead-reply-tracker.jpg" target="_blank" rel="noopener">See the reply tracker that marks a lead Connected in HubSpot when they reply →</a>
-              <p class="result">Tested end to end: 5 qualified agencies found, saved to HubSpot and drafted in one run. Nothing is sent until I approve it</p>
-            </div>
-          </article>
-          <article class="card project" data-category="n8n">
-            <a class="project-shot shot-site" href="images/brightline-lead-agent.jpg" target="_blank" rel="noopener">
-              <img src="images/brightline-lead-agent.jpg" alt="n8n AI agent for a marketing agency: instructions, Gemini model and tools for saving leads, booking calls and alerting the team" loading="lazy">
-            </a>
-            <div class="project-body">
-              <span class="tag">n8n · AI Agent · Gemini · Data Tables · Gmail</span>
-              <h3>AI Lead Qualification &amp; Booking Agent (Demo)</h3>
-              <p>A standalone n8n AI agent for a fictional Singapore marketing agency. It chats with prospects, asks one question at a time, scores each lead hot, warm or cold, saves it, books a discovery call and emails the team about hot leads. It only answers from approved agency facts and never promises results.</p>
-              <a class="more-link" href="images/agency-lead-agent.jpg" target="_blank" rel="noopener">See the supporting workflows: reminders, no-show recovery, quiet-lead follow-ups and a weekly report →</a>
-              <p class="result">Demo project with fake data: the agent decides and acts through its tools, and hands sensitive leads to a human</p>
-            </div>
-          </article>
-          <article class="card project" data-category="n8n">
-            <a class="project-shot shot-site" href="images/lame-setup.jpg" target="_blank" rel="noopener">
-              <img src="images/lame-setup.jpg" alt="Setup screen of the Lame job search agent in n8n, showing its Gemini model and written instructions" loading="lazy">
-            </a>
-            <div class="project-body">
-              <span class="tag">n8n Agent · Gemini · Tavily · Telegram</span>
-              <h3>Lame: AI Job Search Agent</h3>
-              <p>My own job-search agent that I chat with on Telegram. It searches LinkedIn, Upwork, remote job boards and African job boards, then filters out roles that are too old, too senior or not open to Nigeria. Every job comes with the pay, exactly how to apply and whether a CV is needed, and it writes a tailored CV when I ask.</p>
-              <a class="more-link" href="images/lame-chat.jpg" target="_blank" rel="noopener">See it in action →</a>
-              <p class="result">Built to run on free plans: it limits its own searches, and only shows recent jobs that are still open</p>
-            </div>
-          </article>
-          <article class="card project" data-category="n8n">
-            <a class="project-shot shot-contain" href="images/hubspot-lead-to-deal-n8n.jpg" target="_blank" rel="noopener">
-              <img src="images/hubspot-lead-to-deal-n8n.jpg" alt="n8n workflow: New Lead Form, Create or Update HubSpot Contact, Create HubSpot Deal" loading="lazy">
-            </a>
-            <div class="project-body">
-              <span class="tag">n8n · HubSpot CRM · n8n Form</span>
-              <h3>HubSpot Lead-to-Deal Workflow</h3>
-              <p>A new enquiry form that feeds HubSpot. Each submission creates or updates the contact by email, so there are no duplicates, then opens a deal in the sales pipeline with the budget as the amount, linked to that contact.</p>
-              <a class="more-link" href="images/hubspot-deals.jpg" target="_blank" rel="noopener">See the deals in my HubSpot pipeline →</a>
-              <p class="result">Tested end to end: every enquiry becomes a tracked deal with no copy and paste</p>
-            </div>
-          </article>
-          <article class="card project" data-category="n8n">
-            <a class="project-shot" href="images/feedback-part2.jpg" target="_blank" rel="noopener">
-              <img src="images/feedback-part2.jpg" alt="n8n workflow for the Feedback Intelligence Engine: form trigger, AI scoring, routing, Airtable saves and manager email" loading="lazy">
-            </a>
-            <div class="project-body">
-              <span class="tag">n8n · Airtable · Gmail · Gemini</span>
-              <h3>Customer Feedback Intelligence Engine</h3>
-              <p>A two-part system for a multi-branch car-care chain. It requests feedback after each visit, then AI scores every reply for sentiment, flags repeat complaints and drafts a response.</p>
-              <a class="more-link" href="images/feedback-part1.jpg" target="_blank" rel="noopener">View Part 1: Feedback Request Sender →</a>
-              <p class="result">Tested end to end: unhappy customers trigger an instant email to the branch manager</p>
-            </div>
-          </article>
-          <article class="card project" data-category="n8n">
-            <a class="project-shot" href="images/job-application-tracker.jpg" target="_blank" rel="noopener">
-              <img src="images/job-application-tracker.jpg" alt="n8n Job Application Tracker workflow with steps for new applications, data cleanup and sorting by experience" loading="lazy">
-            </a>
-            <div class="project-body">
-              <span class="tag">n8n · Google Sheets · Gmail</span>
-              <h3>Job Application Tracker</h3>
-              <p>Built for a logistics company hiring for 3 roles. Every applicant gets an instant confirmation, is logged in a tracker sheet, and is routed by experience: 0–2, 3–5 or 6+ years.</p>
-              <p class="result">HR is alerted instantly and no applicant falls through the cracks</p>
-            </div>
-          </article>
-          <article class="card project" data-category="zapier">
-            <a class="project-shot shot-light" href="images/zapier-email-reply.jpg" target="_blank" rel="noopener">
-              <img src="images/zapier-email-reply.jpg" alt="Zapier Email Reply with AI Zap: Gmail new email, Delay, AI by Zapier, Gmail reply and Telegram message steps" loading="lazy">
-            </a>
-            <div class="project-body">
-              <span class="tag">Zapier · Gmail · AI by Zapier · Telegram</span>
-              <h3>Email Reply with AI Zap</h3>
-              <p>Picks up new Gmail messages, waits a short delay, has AI by Zapier write a reply, sends it from Gmail, then pings Telegram so you know it went out.</p>
-              <p class="result">Every email answered, with a live notification on your phone</p>
-            </div>
-          </article>
-          <article class="card project" data-category="make">
-            <a class="project-shot shot-light" href="images/make-email-reply.jpg" target="_blank" rel="noopener">
-              <img src="images/make-email-reply.jpg" alt="Make.com Email Reply Scenario: Gmail watch emails, sleep, If-else routing, Make AI Toolkit and Gmail reply modules" loading="lazy">
-            </a>
-            <div class="project-body">
-              <span class="tag">Make.com · Gmail · Make AI Toolkit</span>
-              <h3>AI Email Reply Scenario</h3>
-              <p>Watches the inbox every 15 minutes, uses If-else routing to pick the right reply path, and has Make's AI Toolkit draft a helpful answer inside a tightly constrained prompt so it only says what it should.</p>
-              <p class="result">No one retypes the same answers by hand</p>
-            </div>
-          </article>
-          <article class="card project" data-category="web">
-            <a class="project-shot shot-site" href="images/hatlove-site.jpg" target="_blank" rel="noopener">
-              <img src="images/hatlove-site.jpg" alt="Hatlove Truffles 'n' Decor homepage with a tray of Nigerian small chops" loading="lazy">
-            </a>
-            <div class="project-body">
-              <span class="tag">Claude Code · AI-built storefront</span>
-              <h3>Hatlove Truffles 'n' Decor website</h3>
-              <p>A full online store and brand site for my own Nigerian treats and event-styling business, with a confections shop, a bespoke styling page, account, cart and contact pages, and a chat button for customers.</p>
-              <p class="result">Designed and built with AI (Claude Code)</p>
-            </div>
-          </article>
-          <article class="card project" data-category="web">
-            <a class="project-shot shot-site" href="images/planai.jpg" target="_blank" rel="noopener">
-              <img src="images/planai.jpg" alt="PlanAI dashboard with tasks, a calendar and an AI plan tab" loading="lazy">
-            </a>
-            <div class="project-body">
-              <span class="tag">Lovable · React · Google Gemini</span>
-              <h3>PlanAI</h3>
-              <p>An AI planning assistant that turns goals into organised, doable plans, with tasks, projects, a calendar, a focus timer and notes in one dashboard.</p>
-              <p class="result">In development, not published yet</p>
-            </div>
-          </article>
-          </div>
-      </div>
-    </section>
-
-    <!-- Skills -->
-    <section id="skills" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <h2>Skills</h2>
-          <p>What I build with, and how I work with clients.</p>
-        </div>
-        <div class="grid grid-3">
-          <article class="card service">
-            <h3>AI and automation</h3>
-            <ul class="checklist">
-              <li>n8n, Make.com and Zapier</li>
-              <li>AI agents with tools, and chatbots</li>
-              <li>Prompt writing for Gemini, Claude and ChatGPT</li>
-              <li>Lead scoring, sentiment analysis and drafting replies for approval</li>
-              <li>Email automation</li>
-            </ul>
-          </article>
-          <article class="card service">
-            <h3>Integrations and building</h3>
-            <ul class="checklist">
-              <li>APIs, webhooks and JSON</li>
-              <li>HubSpot CRM: contacts, companies, deals and pipelines</li>
-              <li>GoHighLevel</li>
-              <li>Airtable, Google Sheets, Gmail, Telegram and data tables</li>
-              <li>Conditional routing, testing and troubleshooting</li>
-              <li>Claude Code and Lovable</li>
-            </ul>
-          </article>
-          <article class="card service">
-            <h3>Professional strengths</h3>
-            <ul class="checklist">
-              <li>Leadership and teamwork</li>
-              <li>Clear communication with non-technical clients</li>
-              <li>Problem solving and attention to detail</li>
-              <li>Initiative, adaptability and time management</li>
-              <li>Customer focus</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Working with Claude -->
-    <section id="claude" class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>Working with Claude</h2>
-          <p>How I use AI in my own work, and where I keep a person in charge.</p>
-        </div>
-        <div class="grid grid-3">
-          <article class="card service">
-            <h3>Building with Claude Code</h3>
-            <p>I built and edited this portfolio by giving Claude Code instructions, then checking and correcting what it produced.</p>
-          </article>
-          <article class="card service">
-            <h3>Prompting with guardrails</h3>
-            <p>I wrote the instructions for my n8n AI agents so they answer only from approved facts, never invent prices or results, and hand over to a human when unsure.</p>
-          </article>
-          <article class="card service">
-            <h3>AI inside n8n workflows</h3>
-            <p>I have connected AI models (Gemini) to workflows for scoring, drafting and chat, with human approval where it matters.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" class="section">
-      <div class="container contact">
-        <h2>Let's automate something</h2>
-        <p>Tell me which task eats up your week. Based in Nigeria, working with clients worldwide.</p>
-        <a href="mailto:shalom.adelokun@gmail.com" class="btn btn-large">Email me</a>
-        <p class="email-text"><a href="cv/Shalom_Adelokun_CV.pdf" target="_blank" rel="noopener">Download my CV (PDF)</a></p>
-        <p class="email-text"><a href="mailto:shalom.adelokun@gmail.com">shalom.adelokun@gmail.com</a></p>
-        <ul class="socials">
-          <li><a href="https://www.linkedin.com/in/shalom-adelokun-b52a323aa" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://upwork.com/freelancers/~01567b0d906751e982" target="_blank" rel="noopener">Upwork</a></li>
-        </ul>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <p>&copy; 2026 Shalom Adelokun</p>
-    </div>
-  </footer>
-
-  <!-- Project category filter -->
-  <script>
-    (function () {
-      var buttons = document.querySelectorAll('#project-filters .filter-btn');
-      var cards = document.querySelectorAll('#project-grid .project');
-
-      function show(filter) {
-        cards.forEach(function (card) {
-          card.hidden = filter !== 'all' && card.dataset.category !== filter;
-        });
-        buttons.forEach(function (btn) {
-          var active = btn.dataset.filter === filter;
-          btn.classList.toggle('is-active', active);
-          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-        });
-      }
-
-      buttons.forEach(function (btn) {
-        var f = btn.dataset.filter;
-        var n = f === 'all' ? cards.length : document.querySelectorAll('#project-grid .project[data-category="' + f + '"]').length;
-        btn.querySelector('.count').textContent = '(' + n + ')';
-        btn.addEventListener('click', function () { show(f); });
-      });
-
-      show('all');
-    })();
-  </script>
-
+<script>
+{
+const L={lead:['Lead generation','#4f7cac'],email:['Email automation','#3d8f8a'],agent:['AI agents','#7a6fb0'],social:['Social media','#a8708f'],care:['Customer feedback','#4f9a74'],admin:['Hiring & admin','#5f8fa8'],web:['Websites & apps','#a08454'],about:['About me','#7b8794']};
+const mails=[
+ {id:'start',from:'Shalom Adelokun',av:'S',col:'#2f6f80',sub:'Start here: what I do and how this inbox works',tags:[],star:1,welcome:1},
+ {id:'outreach',t:'AI Agency Outreach Pipeline',from:'A small agency owner',col:'#4f7cac',sub:'I spend all day hunting for clients',ask:'Finding the right clients and writing to each one by hand takes my whole day. Can this be done for me, without it sounding like a robot wrote it?',tags:['lead','agent'],star:1,tools:'n8n · Brave Search · Gemini · HubSpot · Gmail · Telegram',b:'An outreach pipeline that runs twice a day. It finds agencies that match my ideal client, Gemini scores each one, it finds a real email on their website and checks HubSpot so no one is contacted twice. Then it saves the lead, writes a short personal email into Gmail drafts and tells me on Telegram. I can also add leads I find on Apollo through a simple form.',r:'In one test run it found 5 qualified agencies, saved them and drafted their emails. Nothing is sent until I approve it.',img:[['agency-outreach-workflow.jpg','The full workflow'],['lead-reply-tracker.jpg','Reply tracker that marks replies in HubSpot']]},
+ {id:'qualify',t:'AI Lead Qualification & Booking Agent',from:'A marketing agency',col:'#7a6fb0',sub:'Leads message us at midnight and wait until morning',ask:'People enquire at all hours. By the time we reply, some have gone cold. Can something answer and sort them for us?',tags:['lead','agent'],tools:'n8n · AI Agent · Gemini · Data Tables · Gmail',b:'A demo AI agent for a fictional marketing agency. It chats with prospects one question at a time, scores each lead hot, warm or cold, saves it, books a discovery call and emails the team about hot leads. It only answers from approved facts and never promises results.',r:'Demo with fake data. Sensitive leads are always handed to a human.',img:[['brightline-lead-agent.jpg','The agent setup'],['agency-lead-agent.jpg','Reminders, follow-ups and weekly report']]},
+ {id:'hubspot',t:'HubSpot Lead-to-Deal Workflow',from:'A sales team',col:'#4f7cac',sub:'Enquiries keep getting lost before they reach our CRM',ask:'Someone copies every enquiry into HubSpot by hand, and some never make it. We lose deals we never knew about.',tags:['lead'],tools:'n8n · HubSpot CRM · n8n Form',b:'Every enquiry form now creates or updates the contact in HubSpot by email, so there are no duplicates, then opens a deal in the sales pipeline with the budget as the amount, linked to that contact.',r:'Tested end to end: every enquiry becomes a tracked deal, with no copy and paste.',img:[['hubspot-lead-to-deal-n8n.jpg','The workflow'],['hubspot-deals.jpg','Deals in the pipeline']]},
+ {id:'zapier',t:'Email Reply with AI (Zapier)',from:'A busy business owner',col:'#3d8f8a',sub:'I answer the same emails every single day',ask:'Half my morning goes on replying to emails that all ask the same few things.',tags:['email'],tools:'Zapier · Gmail · AI by Zapier · Telegram',b:'A Zap that picks up new Gmail messages, waits a short delay, has AI write a reply, sends it from Gmail, then pings Telegram so you know it went out.',r:'Every email answered, with a live alert on your phone.',img:[['zapier-email-reply.jpg','The Zap']]},
+ {id:'make',t:'AI Email Reply Scenario (Make.com)',from:'A support inbox',col:'#3d8f8a',sub:'We keep retyping the same answers',ask:'Our team types the same answers again and again, and sometimes gets the details wrong.',tags:['email'],tools:'Make.com · Gmail · Make AI Toolkit',b:'A Make.com scenario that checks the inbox every 15 minutes, picks the right reply path, and drafts a helpful answer inside a tightly controlled prompt, so the AI only says what it should and never invents prices or promises.',r:'No one retypes the same answers by hand.',img:[['make-email-reply.jpg','The scenario']]},
+ {id:'linkedin',t:'LinkedIn & X Writer Agent',from:'LinkedIn & X Writer',col:'#a8708f',sub:'I never have time to post on LinkedIn',ask:'I know I should post three times a week. But when I am busy building, posting is the first thing I drop.',tags:['social','agent'],star:1,tools:'n8n Agent · Gemini · Tavily · Telegram · Google Drive · LinkedIn',b:'An agent that writes my posts on Monday, Wednesday and Friday. It drafts two LinkedIn versions and an X post in my own voice, from recent AI news, my real builds or common client problems, picks a matching screenshot from Google Drive and sends it all to me on Telegram.',r:'Nothing is published until I pick a version and approve it.',img:[['linkedin-writer-setup.jpg','The agent setup'],['linkedin-writer-telegram.jpg','A real draft on Telegram'],['linkedin-post-workflow.jpg','The publishing workflow']]},
+ {id:'feedback',t:'Customer Feedback Intelligence Engine',from:'A car-care chain',col:'#4f9a74',sub:'We only hear about unhappy customers from bad reviews',ask:'We have several branches. Unhappy customers slip through, and we only find out when a bad review goes up.',tags:['care'],tools:'n8n · Airtable · Gmail · Gemini',b:'A two-part system. It asks for feedback after each visit, then AI scores every reply for sentiment, flags repeat complaints and drafts a response.',r:'Unhappy customers trigger an instant email to the branch manager.',img:[['feedback-part2.jpg','Scoring and alerts'],['feedback-part1.jpg','Part 1: the feedback request']]},
+ {id:'jobs',t:'Job Application Tracker',from:'A logistics HR team',col:'#5f8fa8',sub:'Applicants pile up and nobody replies on time',ask:'We are hiring for 3 roles. Applications pile up in one inbox and good people wait days for a reply.',tags:['admin'],tools:'n8n · Google Sheets · Gmail',b:'Every applicant now gets an instant confirmation, is logged in a tracker sheet and is routed by experience: 0 to 2, 3 to 5 or 6+ years.',r:'HR is alerted instantly and no applicant falls through the cracks.',img:[['job-application-tracker.jpg','The workflow']]},
+ {id:'lame',t:'Lame: AI Job Search Agent',from:'Lame',col:'#7a6fb0',sub:'Job hunting was eating my whole day',ask:'Checking job boards every day for roles that are remote, recent and open to Nigeria took hours.',tags:['agent','admin'],star:1,tools:'n8n Agent · Gemini · Tavily · Telegram',b:'Lame, my own job-search agent that I chat with on Telegram. It searches LinkedIn, Upwork and remote job boards, drops roles that are too old, too senior or not open to Nigeria, and tells me the pay, how to apply and whether a CV is needed.',r:'Runs on free plans and only shows recent jobs that are still open.',img:[['lame-chat.jpg','Lame in action'],['lame-setup.jpg','The agent setup']]},
+ {id:'hatlove',t:"Hatlove Truffles 'n' Decor website",from:"Hatlove Truffles 'n' Decor",col:'#a08454',sub:'My business needed a real online shop',ask:'I run Hatlove Truffles n Decor, a treats and event-styling business, and needed a proper online store, not just social media posts.',tags:['web'],tools:'Claude Code · AI-built storefront',b:'A full online store and brand site, with a confections shop, a styling page, account, cart and contact pages, and a chat button for customers.',r:'Designed and built with AI (Claude Code).',img:[['hatlove-site.jpg','The homepage']]},
+ {id:'planai',t:'PlanAI',from:'PlanAI',col:'#a08454',sub:'Goals stay vague without a plan you can follow',ask:'I wanted one place that turns big goals into a plan I can actually follow day to day.',tags:['web'],tools:'Lovable · React · Google Gemini',b:'PlanAI, an AI planning assistant that turns goals into organised plans, with tasks, projects, a calendar, a focus timer and notes in one dashboard.',r:'In development, not published yet.',img:[['planai.jpg','The dashboard']]},
+ {id:'services',kind:'about',from:'Shalom Adelokun',col:'#2f6f80',sub:'What I can build for you',tags:['about'],snip:'n8n, Make.com and Zapier: I pick the right one for your budget, scale and team.',html:()=>`<p>I pick the right platform for your budget, scale and team.</p><div class="g2">${box('n8n automations','Multi-step workflows and AI agents that read, score, draft and search, connected to your apps.',['AI agents with human approval','Lead generation and scoring','Feedback and data analysis'])}${box('Make.com scenarios','Visual scenarios that put AI to work inside email and the tools your team already uses.',['AI email responders','Data syncing between apps','Tightly controlled AI prompts'])}${box('Zapier automations','Quick, no-code automations that connect everyday business apps and get wins live fast.',['Forms to Google Sheets','Paths and conditional routing','Confirmation and reminder emails'])}</div>`},
+ {id:'skills',kind:'about',from:'Shalom Adelokun',col:'#2f6f80',sub:'My skills and the tools I use',tags:['about'],snip:'AI and automation, integrations, and the tools I build with every day.',html:()=>`<div class="g2">${box('AI and automation','',['n8n, Make.com and Zapier','AI agents with tools, and chatbots','Prompt writing for Gemini, Claude and ChatGPT','Lead scoring, sentiment analysis and drafting replies for approval','Email automation'])}${box('Integrations and building','',['APIs, webhooks and JSON','HubSpot CRM: contacts, companies, deals and pipelines','GoHighLevel','Airtable, Google Sheets, Gmail, Telegram and data tables','Conditional routing, testing and troubleshooting','Claude Code and Lovable'])}</div><p style="margin-top:16px"><b>Tools I use</b></p><div class="tools">${['n8n','Make.com','Zapier','Airtable','HubSpot','GoHighLevel','Gmail','Google Sheets','Google Gemini','Telegram','Claude Code','Lovable'].map(t=>`<span>${t}</span>`).join('')}</div>`},
+ {id:'strengths',kind:'about',from:'Shalom Adelokun',col:'#2f6f80',sub:"What I'm like to work with",tags:['about'],snip:'Leadership, clear communication with non-technical clients, and customer focus.',html:()=>`<p>Good automation is half building and half understanding the people who will use it.</p>${box('Professional strengths','',['Leadership and teamwork','Clear communication with non-technical clients','Problem solving and attention to detail','Initiative, adaptability and time management','Customer focus'])}<p style="margin-top:14px">I also volunteered as an AI Coach at Savants AI School, teaching beginners to build with AI and Make.com in live remote sessions.</p>`},
+ {id:'claude',kind:'about',from:'Shalom Adelokun',col:'#2f6f80',sub:'How I work with AI (and where a person stays in charge)',tags:['about'],snip:'Building with Claude Code, prompting with guardrails, and AI inside n8n.',html:()=>`<div class="g2">${box('Building with Claude Code','I built and edited this portfolio by giving Claude Code instructions, then checking and correcting what it produced.',[])}${box('Prompting with guardrails','I write the instructions for my AI agents so they answer only from approved facts, never invent prices or results, and hand over to a human when unsure.',[])}${box('AI inside n8n workflows','I connect AI models like Gemini to workflows for scoring, drafting and chat, with human approval where it matters.',[])}</div>`}
+];
+const box=(h,p,li)=>`<div class="bx"><b>${h}</b>${p?`<p>${p}</p>`:''}${li.length?`<ul class="chk">${li.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const app=$('app');
+let label='inbox',query='',cur='start',shown=[];
+const unread=new Set(mails.map(m=>m.id));
+const icoClip='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m20 11-8.5 8.5a5 5 0 0 1-7-7L13 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L14 7"/></svg>';
+const tag=k=>`<span class="tag" style="background:${L[k][1]}1a;color:${L[k][1]}">${esc(L[k][0])}</span>`;
+const labs=[['inbox','Inbox','#7b8794'],['star','Starred','#2f6f80']].concat(Object.keys(L).map(k=>[k,L[k][0],L[k][1]]));
+function count(k){return mails.filter(m=>k==='inbox'||(k==='star'?m.star:m.tags.includes(k))).length}
+function labelsHtml(){return labs.map(([k,n,c])=>`<button class="lab" type="button" data-l="${k}" aria-pressed="${label===k}"><span class="d" style="background:${c}"></span>${esc(n)}<span class="n">${count(k)}</span></button>`).join('')}
+function renderLabels(){$('labels').innerHTML=labelsHtml().replace('data-l="star"','data-l="star"');$('chips').innerHTML=labelsHtml()}
+function filter(){
+ const q=query.trim().toLowerCase();
+ shown=mails.filter(m=>(label==='inbox'||(label==='star'?m.star:m.tags.includes(label)))&&(!q||[m.from,m.sub,m.ask,m.b,m.tools,m.tags.map(t=>L[t][0]).join(' ')].join(' ').toLowerCase().includes(q)));
+}
+function renderRows(){
+ filter();
+ const name=labs.find(l=>l[0]===label)[1];
+ $('lhead').innerHTML=`${esc(query?'Search results':name)}<span>${shown.length} ${shown.length===1?'email':'emails'}</span>`;
+ const built=m=>m.t?`<span class="bl"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>I built: ${esc(m.t)}</span>`:'';
+ const divider=`<div class="div">My builds <span>${shown.filter(m=>m.t).length} real projects. Each email is a problem, my reply is what I built.</span></div>`;
+ const divider2=`<div class="div">About me <span>My services, skills, tools and how I work.</span></div>`;
+ $('rows').innerHTML=shown.length?shown.map(m=>(m.t&&m===shown.find(x=>x.t)?divider:'')+(m.kind&&m===shown.find(x=>x.kind)?divider2:'')+`<button class="row ${unread.has(m.id)?'unread':''}" type="button" data-id="${m.id}" aria-current="${m.id===cur}"><span class="av" style="background:${m.col}">${esc(m.av||m.from.replace(/^An? /,'').charAt(0).toUpperCase())}</span><span><span class="f"><b>${esc(m.from)}</b><em>${m.img?icoClip+m.img.length:''}${m.star?' ★':''}</em></span><span class="s" style="display:block">${esc(m.sub)}</span>${built(m)}${m.t?'':`<span class="p" style="display:block">${esc(m.welcome?'Every email here is a real problem I solved. Open one to see what I built.':m.snip)}</span>`}${m.tags.length?`<span class="tags">${m.tags.map(tag).join('')}</span>`:''}</span></button>`).join(''):`<p style="padding:24px 18px;color:var(--mute)">No emails match “${esc(query)}”. Try “leads”, “email” or “agent”.</p>`;
+}
+function welcome(){return `<h1>Hi, I'm Shalom. Welcome to my inbox.</h1>
+<div class="msg"><div class="mh"><img src="images/profile.jpg" alt="" style="width:44px;height:44px;border-radius:50%;object-fit:cover"><div><b>Shalom Adelokun</b><span>AI automation builder · Nigeria, working worldwide</span></div></div>
+<p>I build automations and AI agents in n8n, Make.com and Zapier that take repetitive work off your plate. They find leads, answer emails, write posts and keep your records tidy, and anything that matters waits for a person to approve it.</p>
+<p><b>How this inbox works:</b> every email here is a real problem. Open one and my reply shows what I built, with screenshots you can tap to see full size. Use the labels to browse by type, or search.</p>
+<p>I volunteered as an AI Coach at Savants AI School, and I run Hatlove Truffles n Decor, a small business of my own, so I know first-hand how much time the right automation gives back.</p>
+<p style="margin:16px 0 6px"><b>Tools I use</b></p><div class="tools">${['n8n','Make.com','Zapier','AI agents','HubSpot','GoHighLevel','Airtable','Google Sheets','Gmail','Telegram','Google Gemini','Claude Code','Lovable'].map(t=>`<span>${t}</span>`).join('')}</div>
+<p style="margin:18px 0 0"><b>Get to know me</b></p>
+<div class="ctas"><a href="#" data-open="skills">My skills and tools<span>AI agents, integrations, HubSpot, GoHighLevel</span></a><a href="#" data-open="services">What I can build for you<span>n8n, Make.com and Zapier</span></a><a href="#" data-open="strengths">What I'm like to work with<span>Leadership, clear communication, customer focus</span></a><a href="#" data-open="claude">How I work with AI<span>Claude Code, guardrails, human approval</span></a></div>
+<p style="margin:18px 0 0"><b>Get in touch</b></p>
+<div class="ctas"><a href="#" data-compose>Send me a message<span>shalom.adelokun@gmail.com</span></a><a href="https://upwork.com/freelancers/~01567b0d906751e982">Hire me on Upwork<span>Fixed price or hourly</span></a><a href="cv/Shalom_Adelokun_CV.pdf">Download my CV<span>PDF</span></a><a href="https://www.linkedin.com/in/shalom-adelokun-b52a323aa">LinkedIn<span>Posts on my builds</span></a></div>
+<p style="margin-top:18px"><b>Below this email are my builds.</b> Each one starts with a problem a business has, and my reply shows the system I built to fix it.</p><div class="acts"><button class="hire" type="button" data-open="outreach">See my first build →</button></div></div>`}
+function aboutMail(m){return `<h1>${esc(m.sub)}</h1><div class="msg"><div class="mh"><img src="images/profile.jpg" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover"><div><b>Shalom Adelokun</b><span>AI automation builder</span></div></div>${m.html()}<div class="acts"><button class="hire" type="button" data-compose>Hire me</button><button class="ghost" type="button" id="nx2">Next email →</button></div></div>`}
+function body(m){return `<p class="bl" style="font-size:14px;margin:0 0 8px">Project: ${esc(m.t)}</p><h1>${esc(m.sub)}</h1><div class="tags">${m.tags.map(tag).join('')}</div>
+<div class="msg"><div class="mh"><span class="av" style="background:${m.col}">${esc(m.av||m.from.replace(/^An? /,'').charAt(0).toUpperCase())}</span><div><b>${esc(m.from)}</b><span>to Shalom</span></div></div><p>${esc(m.ask)}</p><p class="note">An example message showing the problem.</p></div>
+<div class="msg"><div class="mh"><img src="images/profile.jpg" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover"><div><b>Shalom Adelokun</b><span>Here's what I built · ${esc(m.tools)}</span></div></div>
+<p>${esc(m.b)}</p><div class="res"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" style="flex:none;margin-top:2px"><path d="m5 12 5 5 9-10"/></svg>${esc(m.r)}</div>
+<b style="display:flex;align-items:center;gap:6px;font-size:14px">${icoClip} ${m.img.length} attachment${m.img.length>1?'s':''}, tap to enlarge</b>
+<div class="att">${m.img.map((x,i)=>`<button class="thumb" type="button" data-pic="${i}"><img src="images/${x[0]}" alt="${esc(x[1])}" loading="lazy"><span>${esc(x[1])}</span></button>`).join('')}</div>
+<div class="acts"><button class="hire" type="button" data-compose="${esc(m.t)}">I want something like this</button><button class="ghost" type="button" id="nx2">Next email →</button></div></div>`}
+function open(id,fromUser){
+ const m=mails.find(x=>x.id===id);if(!m)return;
+ cur=id;unread.delete(id);
+ $('mail').innerHTML=m.welcome?welcome():m.html?aboutMail(m):body(m);
+ $('read').scrollTop=0;
+ const i=shown.findIndex(x=>x.id===id);
+ $('pos').textContent=i>=0?`${i+1} of ${shown.length}`:'';
+ renderRows();
+ if(fromUser)app.classList.add('reading');
+}
+function step(d){const i=shown.findIndex(x=>x.id===cur);const n=shown[(i+d+shown.length)%shown.length];if(n)open(n.id,true)}
+function setLabel(k){label=k;renderLabels();renderRows()}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-l],[data-id],[data-open],[data-compose],[data-pic],#nx2');if(!t)return;
+ if(t.dataset.l){app.classList.remove('reading','wide');setLabel(t.dataset.l);if(shown[0]&&innerWidth>860)open(shown[0].id)}
+ else if(t.dataset.id)open(t.dataset.id,true);
+ else if(t.dataset.open){e.preventDefault();open(t.dataset.open,true)}
+ else if(t.id==='nx2')step(1);
+ else if(t.dataset.pic!==undefined)showPic(+t.dataset.pic);
+ else if(t.hasAttribute('data-compose')){e.preventDefault();compose(t.dataset.compose)}
+});
+$('back').onclick=()=>app.classList.remove('reading');
+$('expand').onclick=()=>app.classList.toggle('wide');
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('q').addEventListener('input',e=>{query=e.target.value;renderRows()});
+let pics=[],pi=0;
+function showPic(i){const m=mails.find(x=>x.id===cur);pics=m.img;pi=i;drawPic();$('lb').hidden=false;$('lb').classList.remove('zoom')}
+function drawPic(){$('lbimg').src='images/'+pics[pi][0];$('lbimg').alt=pics[pi][1];$('lbcap').textContent=pics[pi][1];$('lbn').textContent=`${pi+1} / ${pics.length}`;$('lbp').style.visibility=$('lbnx').style.visibility=pics.length>1?'visible':'hidden'}
+$('lbx').onclick=()=>$('lb').hidden=true;
+$('lbp').onclick=()=>{pi=(pi-1+pics.length)%pics.length;drawPic()};
+$('lbnx').onclick=()=>{pi=(pi+1)%pics.length;drawPic()};
+$('lbimg').onclick=()=>$('lb').classList.toggle('zoom');
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('lb').hidden=true;$('comp').hidden=true}if(!$('lb').hidden&&e.key==='ArrowRight')$('lbnx').click();if(!$('lb').hidden&&e.key==='ArrowLeft')$('lbp').click()});
+function compose(about){$('comp').hidden=false;$('cabout').textContent=about?'About: '+about:'';$('cabout').hidden=!about;$('cmail').href='mailto:shalom.adelokun@gmail.com?subject='+encodeURIComponent(about?'Project enquiry: '+about:'Project enquiry');$('compx').focus()}
+$('compx').onclick=()=>$('comp').hidden=true;
+renderLabels();renderRows();open('start');
+}
+</script>
 </body>
 </html>
